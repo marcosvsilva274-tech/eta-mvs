@@ -232,6 +232,15 @@ defineEmits(['alternar-tanque', 'abrir-detalhe'])
   color: var(--text);
 }
 
+.light-theme .tank-vessel {
+  background: linear-gradient(90deg, rgb(207 207 207), rgb(237 237 237) 18%, rgb(234 233 233) 83%, rgb(214 214 214));
+  box-shadow: inset 0px 0 8px #d2e9ff22, inset 0px 0 8px rgba(56, 56, 56, 0.6), 0 5px 9px rgba(88, 88, 88, 0.533);
+}
+
+.light-theme #efluentes {
+  background: linear-gradient(180deg, #00baff, #387f9c 48%, #735646, #503628);
+}
+
 /* ==========================================================================
    Responsividade
    ========================================================================== */
