@@ -60,10 +60,10 @@ export function useTelemetria() {
       const leituras = registro.sensores?.[tanqueId]
       if (!leituras) continue
       if (leituras.nivelAlto === 'LIGADO') return 90
-      if (leituras.nivelBaixo === 'LIGADO') return 10
-      return 50
+      if (leituras.nivelBaixo === 'LIGADO') return 50
+      return 10
     }
-    return 50
+    return 10
   }
 
   const sensoresPorTanque = {
