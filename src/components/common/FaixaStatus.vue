@@ -33,7 +33,7 @@ const etapaInfo = computed(() => formatarEtapa(props.etapaAtual))
 
     <!-- Métrica exibida quando em modo AUTOMÁTICO -->
     <div v-if="modo === 'AUTOMÁTICO'" class="strip-metric">
-      <span>Etapa do Processo ({{ etapaInfo.numero }}/{{ etapaInfo.total }})</span>
+      <span>Etapa do Processo</span>
       <strong class="stage-label">
         <i class="stage-pulse-dot"></i> {{ etapaInfo.nome }}
       </strong>
