@@ -3,7 +3,7 @@ export const USUARIOS_STORAGE_KEY = 'supervisorio-usuarios-v1'
 const usuariosIniciais = [
   { usuario: 'admin', senha: '8s1We4M2', perfil: 'admin' },
   { usuario: 'operador', senha: 'gZzf078', perfil: 'operador' },
-  { usuario: 'Visitante', senha: '1234', perfil: 'Visitante' },
+  { usuario: 'visitante', senha: '1234', perfil: 'visitante' },
 ]
 
 export function carregarUsuarios() {
