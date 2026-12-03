@@ -3,7 +3,8 @@ defineProps({
   alarmesAtivos: { type: Array, required: true },
   alarmesHistorico: { type: Array, required: true },
   alarmesResumo: { type: Array, required: true },
-  filtroAlarmes: { type: String, required: true }
+  filtroAlarmes: { type: String, required: true },
+  ehVisitante: { type: Boolean, default: false }
 })
 
 defineEmits(['desativar-alarme', 'reativar-alarme', 'atualizar-filtro'])
@@ -48,7 +49,7 @@ defineEmits(['desativar-alarme', 'reativar-alarme', 'atualizar-filtro'])
             <strong>{{ alarme.title }}</strong>
             <span v-if="alarme.badge" class="alarm-badge">{{ alarme.badge }}</span>
           </div>
-          <button type="button" class="ack-button" @click="$emit('desativar-alarme', alarme)">Desativar</button>
+          <button type="button" class="ack-button" @click="$emit('desativar-alarme', alarme)" :disabled="ehVisitante">Desativar</button>
         </div>
         <div class="alarm-meta">
           <span>{{ alarme.severity }} · {{ alarme.status }}</span>
@@ -280,6 +281,12 @@ defineEmits(['desativar-alarme', 'reativar-alarme', 'atualizar-filtro'])
   color: #edf7ff;
   font-size: 0.82rem;
   font-weight: 700;
+  cursor: pointer;
+}
+
+.ack-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
 }
 
 .ack-button.secondary {

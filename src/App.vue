@@ -476,7 +476,7 @@ onBeforeUnmount(() => {
 
       <!-- Tela 3: Painel de Alarmes -->
       <section v-else-if="pagina === 'alarmes'" class="page-content alarm-page">
-        <PainelAlarmes :alarmes-ativos="alarmesAtivos" :alarmes-historico="alarmesHistorico"
+        <PainelAlarmes :ehVisitante="ehVisitante" :alarmes-ativos="alarmesAtivos" :alarmes-historico="alarmesHistorico"
           :alarmes-resumo="alarmesResumo" :filtro-alarmes="filtroAlarmes" @desativar-alarme="desativarAlarme"
           @reativar-alarme="reativarAlarme" @atualizar-filtro="(f) => filtroAlarmes = f" />
       </section>
