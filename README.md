@@ -130,4 +130,4 @@ Caso o sistema esteja rodando sem broker MQTT ativo, ele carregará dados demons
 
 - **Administrador**
 - **Operador**
-- **Visitante**: `visitante` / `1234`
+- **Visitante**: `Visitante` / `1234`
