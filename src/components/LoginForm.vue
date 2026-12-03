@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { carregarUsuarios } from '../auth.js'
 
 const emit = defineEmits(['login'])
@@ -8,6 +8,13 @@ const username = ref('')
 const password = ref('')
 const mostrarSenha = ref(false)
 const erro = ref('')
+
+onMounted(() => {
+  const params = new URLSearchParams(window.location.search)
+
+  username.value = params.get('username') || ''
+  password.value = params.get('password') || ''
+})
 
 const fazerLogin = () => {
   if (!username.value || !password.value) {
