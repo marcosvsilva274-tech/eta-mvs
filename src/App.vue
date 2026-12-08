@@ -39,6 +39,9 @@ const modo = ref('AUTOMÁTICO')
 const manual = computed(() => modo.value === 'MANUAL')
 const ehVisitante = computed(() => perfilUsuario.value === 'visitante')
 
+// Garante conexão somente leitura (visitante) tanto para visitantes quanto na tela de login
+const perfilMqtt = computed(() => (!usuarioLogado.value || ehVisitante.value) ? 'visitante' : perfilUsuario.value)
+
 // Contador para ignorar temporariamente as telemetrias do modo logo após enviar um comando de alteração
 const ignorarTelemetriaModo = ref(0)
 
@@ -105,7 +108,6 @@ const alarmesResumo = computed(() => [
 
 // Atualiza a badge do menu lateral conforme quantidade de alarmes pendentes
 const paginasComBadge = computed(() => paginasVisiveis.value.map((p) => p.id === 'alarmes' ? { ...p, badge: alarmesAtivos.value.length } : p))
-
 
 /**
  * Mapeia e insere alertas recebidos no padrão "Código;Severidade;Descrição"
@@ -189,7 +191,9 @@ const { etapaAtual, mqttStatus, publicarComando } = useMqtt(
   // 2. Processamento de Alertas
   (alerta) => {
     processarAlertaRecebido(alerta)
-  }
+  },
+  // 3. Perfil ativo para escolha de credenciais e permissão de publicação
+  perfilMqtt
 )
 
 const sensorSelecionado = ref(null)
@@ -220,6 +224,7 @@ function sair() {
  * Altera o modo de operação e envia o comando via MQTT
  */
 function mudarModo(novoModo) {
+  if (ehVisitante.value) return
   if (modo.value === novoModo) return
   const modoAnterior = modo.value
 
@@ -247,7 +252,7 @@ function mudarModo(novoModo) {
  * Alterna estado de um equipamento manual e publica a tag no MQTT
  */
 function equipamentoToggle(equipamento) {
-  if (!manual.value) return
+  if (ehVisitante.value || !manual.value) return
   equipamento.ativo = !equipamento.ativo
   equipamento.ignorarTelemetria = 1 // Trava o equipamento específico por 2 leituras
 
@@ -266,6 +271,7 @@ function equipamentoToggle(equipamento) {
  * Desativa um alarme ativo e salva um registro permanente no Histórico
  */
 function desativarAlarme(alarme) {
+  if (ehVisitante.value) return
   const horaDesativado = new Date().toLocaleTimeString('pt-BR')
 
   // Remove da lista de ativos
@@ -294,6 +300,7 @@ function desativarAlarme(alarme) {
  * Reativa um alarme colocando-o de volta nos ativos sem remover o histórico existente
  */
 function reativarAlarme(alarme) {
+  if (ehVisitante.value) return
   const horaReativado = new Date().toLocaleTimeString('pt-BR')
 
   const jaAtivo = alarmesAtivos.value.some((a) => a.codigo === alarme.codigo)
@@ -387,18 +394,13 @@ function trocarSenha(conta, novaSenha) {
   mensagemUsuarios.value = `Senha de ${conta.usuario} atualizada.`
 }
 
-// Referencia do menu de opções de graficos
-const detailsRef = ref(null);
+// Referência do menu de opções de gráficos
+const detailsRef = ref(null)
 
-// Caso evento de clique seja disparado pela seção de graficos
+// Caso evento de clique seja disparado pela seção de gráficos
 function fechaDetails(event) {
-  // verifica se o menu de opções dos graficos existe e está aberta
-  if (detailsRef && detailsRef.value.open) {
-    // Se o clique aconteceu fora do menu
-    if (!detailsRef.value.contains(event.target)) {
-      // Fecha o menu
-      detailsRef.value.open = false
-    }
+  if (detailsRef.value?.open && !detailsRef.value.contains(event.target)) {
+    detailsRef.value.open = false
   }
 }
 
@@ -439,7 +441,7 @@ onBeforeUnmount(() => {
         <ModalMetrica :sensor-selecionado="sensorSelecionado" @fechar="sensorSelecionado = null" />
       </section>
 
-      <!-- Tela 2: Histórico e Tendências Graficas -->
+      <!-- Tela 2: Histórico e Tendências Gráficas -->
       <section v-else-if="pagina === 'historico'" class="page-content inner-page" @click="fechaDetails($event)">
         <div class="comparison-heading">
           <div><span class="section-kicker">ANÁLISE OPERACIONAL</span>
@@ -464,7 +466,6 @@ onBeforeUnmount(() => {
             :unidade="grafico.unidade" :labels="grafico.labels" :datasets="grafico.datasets"
             :valores-atuais="grafico.valoresAtuais" :tema-escuro="temaEscuro" :marcadores-visiveis="marcadoresVisiveis"
             :linhas-suaves="linhasSuaves">
-
           </GraficoComparativo>
         </div>
 
@@ -707,7 +708,6 @@ onBeforeUnmount(() => {
   background: rgba(255, 255, 255, 0.96);
   box-shadow: 0 8px 28px rgba(25, 57, 76, 0.07);
 }
-
 
 /* ==========================================================================
    Responsividade

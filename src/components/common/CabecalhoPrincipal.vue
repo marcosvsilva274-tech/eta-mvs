@@ -14,8 +14,9 @@ defineEmits(['toggle-tema'])
 <template>
   <header class="topbar">
     <div>
-      <span class="breadcrumb">SUPERVISÓRIO / {{paginas.find((item) => item.id === pagina)?.titulo.toUpperCase()
-        }}</span>
+      <span class="breadcrumb">
+        SUPERVISÓRIO / {{paginas.find((item) => item.id === pagina)?.titulo.toUpperCase()}}
+      </span>
       <h1>{{pagina === 'visao' ? 'Visão geral da planta' : paginas.find((item) => item.id === pagina)?.titulo}}</h1>
     </div>
     <div class="topbar-actions">
@@ -27,7 +28,7 @@ defineEmits(['toggle-tema'])
       </div>
       <div class="date-time">
         <strong>{{ hora }}</strong>
-        <span>{{ data }} · Quinta-feira</span>
+        <span>{{ data }}</span>
       </div>
       <button class="theme-toggle" @click="$emit('toggle-tema')">
         {{ temaEscuro ? '☀' : '🌖' }}
@@ -91,7 +92,9 @@ defineEmits(['toggle-tema'])
 .date-time span {
   display: block;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  padding-top: 3px;
 }
 
 .theme-toggle {
