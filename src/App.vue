@@ -230,9 +230,6 @@ function mudarModo(novoModo) {
 
   if (modoAnterior === 'AUTOMÁTICO' && ['MANUAL', 'PARADA'].includes(novoModo)) {
     estadosAutomaticos = new Map(equipamentos.value.map((equipamento) => [equipamento.tag, equipamento.ativo]))
-  }
-  if (novoModo === 'PARADA') {
-    equipamentos.value.forEach((equipamento) => { equipamento.ativo = false })
   } else if (novoModo === 'AUTOMÁTICO' && ['MANUAL', 'PARADA'].includes(modoAnterior)) {
     equipamentos.value.forEach((equipamento) => {
       if (estadosAutomaticos.has(equipamento.tag)) equipamento.ativo = estadosAutomaticos.get(equipamento.tag)
@@ -246,6 +243,7 @@ function mudarModo(novoModo) {
   publicarComando(comandoMqtt)
 
   registrarEventoAcionamento({ tipo: 'modo', modo: novoModo, descricao: `Modo alterado de ${modoAnterior} para ${novoModo}` })
+  
 }
 
 /**
